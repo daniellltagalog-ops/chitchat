@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHITCHAT</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;margin:0}
+header{background:#7c3aed;padding:15px;text-align:center;font-size:28px;font-weight:900}
+header span{color:#facc15}
+.box{background:#1a1a1a;margin:12px;padding:12px;border-radius:14px;border:1px solid #7c3aed}
+textarea{width:100%;background:#000;color:#fff;border:1px solid #7c3aed;border-radius:10px;padding:10px;box-sizing:border-box}
+button{background:#facc15;color:#000;border:0;padding:10px 18px;border-radius:20px;font-weight:900;margin-top:8px}
+.post{background:#1a1a1a;margin:12px;padding:12px;border-radius:14px}
+</style>
+</head>
+<body>
+<header>CHIT<span>CHAT</span> 💜💛</header>
+<div class="box">
+<textarea id="txt" placeholder="Unsa imong chika, Sofy? 💜"></textarea><br>
+<button onclick="post()">POST CHIKA</button>
+</div>
+<div id="feed"></div>
+<script>
+function post(){
+let v=document.getElementById('txt').value;
+if(!v) return;
+let d=document.createElement('div');
+d.className='post';
+d.innerHTML='<b>Sofy 💜</b><br>'+v+'<br><small>Just now</small>';
+document.getElementById('feed').prepend(d);
+document.getElementById('txt').value='';
+}
+</script>
+</body>
+</html>
