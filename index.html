@@ -2,148 +2,96 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHITCHAT</title>
+<title>CHITCHAT - Maka Kwarta</title>
 <style>
-*{box-sizing:border-box} body{background:#0f0f14;color:white;font-family:Arial;margin:0;padding-bottom:85px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-.top h1{font-size:28px;margin:0;letter-spacing:1px}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:0 14px}
-.story{text-align:center;min-width:68px}.story img{width:64px;height:64px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}.story p{font-size:11px;margin:4px 0}
-.card{background:#1c1c26;border-radius:16px;margin:14px;padding:12px;overflow:hidden}
-.card img{width:100%;border-radius:12px;max-height:320px;object-fit:cover}
-.card .row{display:flex;justify-content:space-between;align-items:center}
-.pill{padding:8px 12px;border-radius:20px;border:none;font-weight:bold}
-.green{background:#22c55e;color:white}.yellow{background:#facc15}.purple{background:#8b5cf6;color:white}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#14141c;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:99}
-.nav button{background:none;border:none;color:#888;font-size:12px}.nav button.active{color:#a855f7}
-.plus{background:#facc15!important;color:black!important;width:58px;height:58px;border-radius:50%;font-size:30px;margin-top:-28px}
+body{background:#e9ebee;margin:0;font-family:Arial;padding-bottom:70px}
+.top{background:#8b5cf6;color:white;padding:10px;display:flex;align-items:center;gap:8px;position:sticky;top:0}
+.top h1{margin:0;font-size:22px;flex:1}
+.menu{display:flex;background:white;border-bottom:1px solid #ddd}
+.menu button{flex:1;background:none;border:none;padding:10px;font-size:18px;color:#888}
+.menu button.active{color:#8b5cf6;border-bottom:3px solid #8b5cf6}
+.card{background:white;margin:8px 0;padding:12px}
+.flex{display:flex;align-items:center;gap:8px}.flex img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+input{width:92%;padding:12px;border-radius:20px;border:1px solid #ddd;background:#f0f2f5;margin:5px 4%}
+button.post{background:#8b5cf6;color:white;border:none;padding:12px;border-radius:20px;width:92%;margin:5px 4%;font-weight:bold}
+.postimg{width:100%;border-radius:8px;margin-top:8px}
+.actions{display:flex;border-top:1px solid #eee;margin-top:8px;padding-top:8px}.actions button{flex:1;background:none;border:none;color:#555}
+.friend{background:white;margin:6px 0;padding:10px;display:flex;align-items:center;gap:10px}.friend img{width:50px;height:50px;border-radius:50%;object-fit:cover}.friend .b{margin-left:auto}.friend .b button{padding:7px 10px;border-radius:6px;border:none;font-weight:bold;font-size:12px}
+.add{background:#8b5cf6;color:white}.del{background:#e4e6eb}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd}.nav button{flex:1;background:none;border:none;padding:10px;font-size:12px;color:#888}.nav button.active{color:#8b5cf6}
 .page{display:none}.page.active{display:block}
-input{width:92%;padding:12px;border-radius:20px;border:none;margin:6px 4%;background:#2a2a35;color:white}
-button.main{background:#8b5cf6;color:white;border:none;padding:12px;border-radius:20px;width:92%;margin:8px 4%;font-weight:bold}
-.friend{display:flex;align-items:center;gap:10px;background:#1c1c26;margin:10px;border-radius:14px;padding:10px}
-.friend img{width:55px;height:55px;border-radius:50%;object-fit:cover}
-.friend .btns{display:flex;gap:5px;margin-left:auto}.friend .btns button{padding:7px 8px;border-radius:12px;border:none;font-weight:bold;font-size:11px}
-.chat{padding:12px}.msg{padding:10px 14px;border-radius:18px;margin:8px 0;max-width:80%}.left{background:#8b5cf6}.right{background:#374151;margin-left:auto}
-.set{margin:12px;background:#1c1c26;border-radius:16px;padding:6px 14px}.set div{padding:13px 0;border-bottom:1px solid #2a2a35;display:flex;justify-content:space-between}
-.music{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #222}
-.music button{width:40px;height:40px;border-radius:50%;border:1px solid #555;background:none;color:#a855f7;font-size:16px}
-/* PROFILE BACKGROUND */
-.profile-cover{height:170px;background:url('https://images.unsplash.com/photo-1547153760-18fc86324498?w=800') center/cover;position:relative}
-.profile-cover img{position:absolute;bottom:-45px;left:50%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;border:4px solid #0f0f14;object-fit:cover}
-.profile-info{text-align:center;margin-top:55px;padding:0 14px}
-.stats{display:flex;justify-content:space-around;margin:12px}.stats b{font-size:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px}.grid img{width:100%;height:120px;object-fit:cover;border-radius:10px}
-/* REELS BACKGROUND */
-.reel{height:520px;position:relative;border-radius:16px;overflow:hidden;margin:14px;background-size:cover;background-position:center;display:flex;align-items:flex-end}
-.reel-info{padding:14px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.reel-side{position:absolute;right:12px;bottom:120px;text-align:center;font-size:12px;line-height:2}
-.reel-side div{font-size:26px}
-/* SETTINGS BACKGROUND */
-.settings-top{padding:16px;background:#1c1c26;display:flex;align-items:center;gap:12px}
-.settings-top img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.login{padding:30px 15px;text-align:center;background:#8b5cf6;min-height:100vh;color:white}
+.login input{background:white;color:black}
+.ads{background:#fff3cd;border:1px dashed #facc15;padding:10px;text-align:center;font-size:12px;color:#333;margin:8px 0}
+.premium{background:linear-gradient(90deg,#facc15,#f97316);color:black;padding:12px;border-radius:12px;text-align:center;margin:8px;font-weight:bold}
 </style>
 </head>
 <body>
 
-<!-- HOME -->
+<!-- LOGIN PAGE - MAKA SUD ANG MGA TAO -->
+<div id="p-login" class="page active">
+<div class="login">
+<h1 style="font-size:40px;margin:5px">💜 CHITCHAT</h1>
+<p>Connect, Chika, Kwarta!</p>
+<p style="background:rgba(0,0,0,.2);padding:8px;border-radius:10px">👥 <span id="userCount">1,234</span> ka tao na ang naka-sud!</p>
+<input id="loginName" placeholder="Imong Pangalan">
+<input id="loginEmail" placeholder="Email / Number">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="post" style="background:#facc15;color:black" onclick="doLogin()">LOG IN / MAG SIGN UP</button>
+<button class="post" style="background:white;color:#8b5cf6" onclick="doLogin()">Continue with Google 🔍</button>
+<p style="font-size:12px">By continuing, you agree to CHITCHAT Terms.<br>Libre ra mag-sign up!</p>
+</div>
+</div>
+
+<!-- MAIN APP - HUMAN LOGIN -->
+<div id="mainApp" style="display:none">
+<div class="top"><h1>chitchat</h1><span id="welcome">Hi!</span><span>🔔</span><span onclick="doLogout()">🚪</span></div>
+<div class="menu">
+<button class="active" onclick="show('p-home',this)">🏠</button>
+<button onclick="show('p-friends',this)">👥</button>
+<button onclick="show('p-reels',this)">🎬</button>
+<button onclick="show('p-earn',this)">💰</button>
+<button onclick="show('p-settings',this)">☰</button>
+</div>
+
 <div id="p-home" class="page active">
-<div class="top"><h1>CHITCHAT</h1><div>🔔 <img src="https://i.pravatar.cc/40?img=12" style="width:32px;border-radius:50%"></div></div>
-<div class="stories">
-<div class="story"><img src="https://i.pravatar.cc/100?img=12"><p>Your Story +</p></div>
-<div class="story" onclick="show('p-profile')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><p>Sofy • Online</p></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=13"><p>Mark</p></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=47"><p>Ana</p></div>
-<div class="story"><img src="https://i.pravatar.cc/100?img=59"><p>Jake</p></div>
-</div>
-<div style="padding:0 14px"><input id="username" placeholder="Imong pangalan... ex: Danieltagalog"><input id="text" placeholder="Unsa imong chika?"><button class="main" onclick="postChika()">Post Chika 💜</button></div>
+<div class="premium">⭐ PREMIUM - Walay Ads! P99/month lang! <button onclick="buyPremium()" style="background:black;color:white;border:none;padding:6px 12px;border-radius:10px">Buy Now</button></div>
+<div class="card flex"><img src="https://i.pravatar.cc/100?img=12"><input id="text" placeholder="What's on your mind?"><button onclick="postChika()" style="background:#8b5cf6;color:white;border:none;padding:8px 14px;border-radius:20px">Post</button></div>
+<input id="username" placeholder="Imong pangalan..." style="display:none">
+<div class="ads">📢 ADVERTISEMENT - Diri ka maka-kwarta bro! <br><small>Magbayad ang company para mag-ads diri</small><br><button onclick="alert('Gusto ka magpa-ads? Contact: chitchat@gmail.com')" style="background:#facc15;border:none;padding:5px 10px;border-radius:10px;margin-top:5px">Magpa-Ads Diri - P500/day</button></div>
 <div id="feed"></div>
-<div class="card"><div class="row"><b>👩 Sofy • Online</b><span>2h</span></div><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><p>Weekend vibes dance video ✨</p><p>💜 12.4K likes &nbsp; 💬 484 comments</p></div>
-<div class="card"><div class="row"><b>Mark</b><span>4h</span></div><p>Coffee run ☕</p><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"></div>
-<div class="card"><div class="row"><b>Ana</b><span>6h</span></div><p>New recipe!</p><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600"></div>
+<div class="card"><div class="flex"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Sofy ✅</b><br><small style="color:#888">2h • 🌍</small></div></div><p>Weekend vibes dance ✨</p><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><div class="actions"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>
+<div class="ads">📢 SPONSORED - Jollibee, Shopee, Lazada pwede mag-ads diri!</div>
 </div>
 
-<!-- REELS - NA APIL BACKGROUND -->
-<div id="p-reels" class="page">
-<div class="top"><h1>Reels</h1><span>🔇</span></div>
-<div class="reel" style="background-image:url('https://images.unsplash.com/photo-1547153760-18fc86324498?w=800')">
-<div class="reel-side"><div>💜</div>12.4K<div>💬</div>484<div>↗️</div>1.2K<div>⋯</div></div>
-<div class="reel-info"><b>@Sofy ✅</b><p>Weekend vibes dance ✨<br>🎵 Original Audio - Sofy</p></div>
-</div>
-<div class="reel" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800')">
-<div class="reel-side"><div>💜</div>18.2K<div>💬</div>320<div>↗️</div>800</div>
-<div class="reel-info"><b>@Ana • Cooking</b><p>Quick Pasta Recipe 🍝<br>🎵 Trending Sound</p></div>
-</div>
-<div class="reel" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800')">
-<div class="reel-side"><div>💜</div>22.5K<div>💬</div>1.1K</div>
-<div class="reel-info"><b>@Jake • Travel</b><p>Mountain view 🏔️ • 0:30<br>🎵 Nature Vibes</p></div>
-</div>
-</div>
-
-<!-- FRIENDS - NA APIL BACKGROUND -->
 <div id="p-friends" class="page">
-<h2 style="text-align:center">Friends</h2>
-<input placeholder="🔍 Search friends...">
-<div class="friend"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><b>Sofy</b><br><small style="color:#22c55e">● Online • now</small></div><div class="btns"><button class="green">Add Friend</button><button class="yellow">Follow</button><button class="purple" onclick="show('p-chat')">Message</button></div></div>
-<div class="friend"><img src="https://i.pravatar.cc/100?img=13"><div><b>Mark</b><br><small style="color:#22c55e">● Online • now</small></div><div class="btns"><button class="green">Add</button><button class="yellow">Follow</button><button class="purple">Message</button></div></div>
-<div class="friend"><img src="https://i.pravatar.cc/100?img=47"><div><b>Ana</b><br><small>2m ago</small></div><div class="btns"><button class="green">Add</button><button class="yellow">Follow</button><button class="purple">Message</button></div></div>
-<div class="friend"><img src="https://i.pravatar.cc/100?img=59"><div><b>Jake</b><br><small>5m ago</small></div><div class="btns"><button class="green">Add</button><button class="yellow">Follow</button><button class="purple">Message</button></div></div>
-<h3 style="padding:0 14px">Friend Requests (3)</h3>
-<div class="friend"><img src="https://i.pravatar.cc/100?img=47"><div><b>Ana</b><br><small>2 mutual friends</small></div><div class="btns"><button class="purple">Accept</button><button>Decline</button></div></div>
-<div class="friend"><img src="https://i.pravatar.cc/100?img=32"><div><b>Luna</b><br><small>1 mutual friend</small></div><div class="btns"><button class="purple">Accept</button><button>Decline</button></div></div>
+<h3 style="padding:0 10px">Friend Requests</h3>
+<div class="friend"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Sofy</b><br><small>45.2K followers</small></div><div class="b"><button class="add" onclick="addFriend(this)">+ Add Friend</button></div></div>
+<div class="friend"><img src="https://i.pravatar.cc/100?img=47"><div><b>Ana</b><br><small>2 mutual</small></div><div class="b"><button class="add" onclick="addFriend(this)">+ Add Friend</button></div></div>
 </div>
 
-<!-- PROFILE - NA APIL BACKGROUND COVER -->
-<div id="p-profile" class="page">
-<div class="top"><span onclick="show('p-home')">←</span><h2>Profile</h2><span>⚙️</span></div>
-<div class="profile-cover"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300"></div>
-<div class="profile-info"><h2 style="margin:5px">Sofy ✅</h2><p style="color:#888;margin:0">@sofy_dance</p><p>Weekend vibes dance ✨ | Dancer<br>📍 Lapu-Lapu City</p></div>
-<div class="stats"><div><b>120</b><br><small>Posts</small></div><div><b>45.2K</b><br><small>Followers</small></div><div><b>890</b><br><small>Friends</small></div></div>
-<div style="display:flex;gap:8px;padding:0 14px"><button class="pill green" style="flex:1">👤+ Add Friend</button><button class="pill yellow" style="flex:1">⭐ Follow</button><button class="pill purple" style="flex:1" onclick="show('p-chat')">💬 Message</button></div>
-<div style="display:flex;justify-content:space-around;margin-top:14px"><b style="border-bottom:2px solid white;padding-bottom:5px">Posts</b><span style="color:#888">Reels</span><span style="color:#888">Tagged</span></div>
-<div class="grid"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=300"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=300"></div>
+<div id="p-reels" class="page">
+<div class="card"><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><b>@Sofy ✅</b><p>Weekend vibes dance 🎵</p></div>
 </div>
 
-<!-- CHAT - NA APIL BACKGROUND -->
-<div id="p-chat" class="page">
-<div class="top"><span onclick="show('p-home')">←</span><div style="display:flex;gap:8px;align-items:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" style="width:36px;height:36px;border-radius:50%;object-fit:cover"><b>Sofy • Online</b></div><span>📞 📹</span></div>
-<div style="background:url('https://images.unsplash.com/photo-1547153760-18fc86324498?w=800') center/cover;opacity:.15;position:fixed;inset:0;z-index:-1"></div>
-<div class="chat"><div class="msg left">Heyy! Did you see my new reel?</div><small>8:42 pm</small><div class="msg right">Yes! That dance was fire 🔥</div><small style="float:right">8:43 pm • Seen ✅</small><br><br><div class="msg left">Thank youu! Wanna collab later?</div><div class="msg right">Sure! See you later!</div></div>
-<div style="position:fixed;bottom:80px;left:0;right:0;padding:10px;background:#0f0f14;display:flex;gap:8px"><input id="chatInput" placeholder="Type a message..." style="margin:0"><button onclick="sendChat()" style="background:#8b5cf6;border:none;color:white;border-radius:50%;width:50px">➤</button></div>
+<!-- EARN PAGE - ASA KA MAKA KWARTA -->
+<div id="p-earn" class="page">
+<div class="card" style="text-align:center"><h2>💰 Imong Kita</h2><h1 style="color:#22c55e">₱ 0.00</h1><p>Users: <b id="earnUsers">1,234</b> • Ads Views: <b>5,678</b></p><p style="background:#f0f2f5;padding:10px;border-radius:10px">Para maka-kwarta ka:<br>1. Pa-sudda ang daghan tao (share link)<br>2. Sila mag-scroll, makakita og ads<br>3. Ikaw bayaran per 1000 views!</p></div>
+<div class="card"><b>Paano Maka-Kwarta?</b><p>✅ <b>Ads</b> - P500 kada ad per day<br>✅ <b>Premium P99</b> - Walay ads, ikaw kwarta<br>✅ <b>Boost Post P50</b> - Bayad para mauna ilang post<br>✅ <b>Sponsor</b> - Shop magbayad para ma-feature</p><button class="post" onclick="shareApp()">📤 Share App Para Daghan Mo-Sud!</button></div>
+<div class="card"><b>Imong Referral Link:</b><p style="background:#f0f2f5;padding:10px;border-radius:10px">https://daniellltagalog-ops.github.io/chitchat/</p><p>Share ni sa FB, TikTok, GC! Kada mo-sud, +1 user ka!</p></div>
 </div>
 
-<!-- MUSIC -->
-<div id="p-music" class="page">
-<h2 style="padding:0 14px">Add Music</h2><input placeholder="🔍 Search songs...">
-<div style="display:flex;gap:6px;padding:0 14px;overflow-x:auto"><button class="pill purple">Trending</button><button class="pill">OPM</button><button class="pill">K-Pop</button><button class="pill">Pop</button><button class="pill">Chill</button></div>
-<div class="music"><button>▶</button><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=100" style="width:50px;height:50px;border-radius:10px;object-fit:cover"><div><b>Dance Beat</b><br><small>Trending • Alex Reyes • 2:34</small></div></div>
-<div class="music"><button>▶</button><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100" style="width:50px;height:50px;border-radius:10px;object-fit:cover"><div><b>Chill Vibes</b><br><small>Trending • Luna Skye • 3:12</small></div></div>
-<div class="music"><button>▶</button><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100" style="width:50px;height:50px;border-radius:10px;object-fit:cover"><div><b>Love Song</b><br><small>OPM • Bea Cruz • 4:05</small></div></div>
-<button class="main">Use This Sound</button>
-</div>
-
-<!-- SETTINGS - NA APIL BACKGROUND -->
 <div id="p-settings" class="page">
-<h2 style="text-align:center">Settings</h2>
-<div class="settings-top"><img src="https://i.pravatar.cc/100?img=12"><div><b>Juan Dela Cruz</b><br><small style="color:#888">@juan_dela</small></div><button class="pill purple" style="margin-left:auto">Edit Profile</button></div>
-<div class="set">
-<div><span>👤 My Profile</span><span>›</span></div>
-<div><span>🔒 Privacy</span><span>Public ›</span></div>
-<div><span>🔔 Notifications</span><span>›</span></div>
-<div><span>🌙 Dark Mode</span><span>🟣 ON</span></div>
-<div><span>🌐 Language</span><span>Bisaya ›</span></div>
-<div onclick="show('p-music')"><span>🎵 Add Music Library</span><span>›</span></div>
-<div><span>❓ Help & Support</span><span>›</span></div>
-<div><span>ℹ️ About CHITCHAT</span><span>›</span></div>
-</div>
-<button class="main" style="background:#ef4444">Log Out</button>
+<div class="card"><b>Settings</b><p>👤 My Profile<br><br>🔒 Privacy<br><br>💰 My Earnings - <span id="earn2">₱0</span><br><br>🎵 Add Music<br><br>❓ Help</p><button class="post" style="background:#ef4444" onclick="doLogout()">Log Out</button></div>
 </div>
 
 <div class="nav">
 <button class="active" onclick="show('p-home',this)">🏠<br>Home</button>
-<button onclick="show('p-reels',this)">🎬<br>Reels</button>
-<button class="plus" onclick="show('p-home',this)">+</button>
 <button onclick="show('p-friends',this)">👥<br>Friends</button>
-<button onclick="show('p-settings',this)">⚙️<br>Settings</button>
+<button onclick="show('p-reels',this)">🎬<br>Reels</button>
+<button onclick="show('p-earn',this)">💰<br>Earn</button>
+<button onclick="show('p-settings',this)">☰<br>Menu</button>
+</div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -151,10 +99,16 @@ button.main{background:#8b5cf6;color:white;border:none;padding:12px;border-radiu
 <script>
 const firebaseConfig={apiKey:"AIzaSyDosbC-OEPuhWNnBTp17Pd-lLtJQZI2rYM",authDomain:"chitchat-7ee66.firebaseapp.com",projectId:"chitchat-7ee66",storageBucket:"chitchat-7ee66.firebasestorage.app",messagingSenderId:"200656489470",appId:"1:200656489470:web:d12c5937fb52c2dc544eaf"};
 firebase.initializeApp(firebaseConfig); const db=firebase.firestore();
-function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0)}
-function postChika(){const u=document.getElementById('username').value||'Anonymous';const t=document.getElementById('text').value;if(!t)return alert('Butangi sa og chika!');db.collection('posts').add({username:u,text:t,message:t,content:t,timestamp:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{document.getElementById('text').value='';alert('Na-post na! 💜')})}
-function sendChat(){let v=document.getElementById('chatInput').value;if(!v)return;document.querySelector('.chat').innerHTML+=`<div class="msg right">${v}</div>`;document.getElementById('chatInput').value=''}
-db.collection('posts').onSnapshot(s=>{let feed=document.getElementById('feed');feed.innerHTML='';let posts=[];s.forEach(d=>posts.push(d.data()));posts.reverse();posts.forEach(p=>{feed.innerHTML+=`<div class="card"><b>${p.username||'Anonymous'}</b><p>${p.text||p.message||p.content||''}</p><small>Just now • 💜 Like • 💬 Comment</small></div>`})});
+let myName='';
+function show(id,el){document.querySelectorAll('#mainApp .page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function doLogin(){let n=document.getElementById('loginName').value||'User';let e=document.getElementById('loginEmail').value||'guest';myName=n;document.getElementById('username').value=n;document.getElementById('welcome').textContent='Hi, '+n+'!';document.getElementById('p-login').style.display='none';document.getElementById('mainApp').style.display='block';db.collection('users').add({name:n,email:e,joined:new Date().toISOString()});alert('Welcome sa CHITCHAT, '+n+'! 💜 Maka-sud naka!');let c=parseInt(document.getElementById('userCount').textContent.replace(',',''))+1;document.getElementById('userCount').textContent=c;document.getElementById('earnUsers').textContent=c}
+function doLogout(){document.getElementById('mainApp').style.display='none';document.getElementById('p-login').style.display='block'}
+function addFriend(btn){btn.textContent='✓ Request Sent';btn.style.background='#22c55e';alert('Friend Request Sent! 💜')}
+function buyPremium(){alert('Premium P99/month! Magbayad sila via GCash, ikaw makadawat! 💰')}
+function shareApp(){let link='https://daniellltagalog-ops.github.io/chitchat/';navigator.clipboard.writeText(link);alert('Na-copy na! I-share sa FB/TikTok para daghan mo-sud! Link: '+link)}
+function postChika(){const t=document.getElementById('text').value;if(!t)return alert('Butangi sa og chika!');db.collection('posts').add({username:myName||'Anonymous',text:t,message:t,content:t,timestamp:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{document.getElementById('text').value='';alert('Na-post na! 💜')})}
+db.collection('posts').onSnapshot(s=>{let feed=document.getElementById('feed');if(!feed)return;feed.innerHTML='';let posts=[];s.forEach(d=>posts.push(d.data()));posts.reverse();posts.forEach(p=>{feed.innerHTML+=`<div class="card"><b>${p.username||'Anonymous'}</b><p>${p.text||p.message||p.content||''}</p><div class="actions"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>`})});
+db.collection('users').onSnapshot(s=>{let n=1234+s.size;document.getElementById('userCount').textContent=n;document.getElementById('earnUsers').textContent=n});
 </script>
 </body>
 </html>
