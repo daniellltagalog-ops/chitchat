@@ -2,123 +2,32 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHITCHAT Lite</title>
+<title>CHITCHAT</title>
 <style>
-body{margin:0;background:#e9ebee;font-family:Arial;font-size:14px;padding-bottom:60px}
-.top{background:#1877f2;color:white;padding:8px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.top b{font-size:24px;flex:1}
-.top span{font-size:20px}
-.tabs{background:white;display:flex;border-bottom:1px solid #ddd;position:sticky;top:44px;z-index:9}
-.tabs button{flex:1;background:none;border:none;padding:12px 0;font-size:20px;color:#65676b}
-.tabs button.on{color:#1877f2;border-bottom:3px solid #1877f2}
-.card{background:white;margin:8px 0;padding:10px}
-.row{display:flex;align-items:center;gap:8px}
-.row img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.small{color:#65676b;font-size:12px}
-input{width:100%;padding:10px;border-radius:20px;border:1px solid #ddd;background:#f0f2f5;box-sizing:border-box}
-.btn{background:#1877f2;color:white;border:none;padding:10px;border-radius:6px;width:100%;font-weight:bold;font-size:16px}
-.postimg{width:100%;margin-top:8px;border-radius:4px}
-.act{display:flex;border-top:1px solid #ddd;margin-top:8px;padding-top:8px}
-.act button{flex:1;background:none;border:none;color:#65676b}
-.fr{background:white;margin:6px 0;padding:10px;display:flex;gap:10px;align-items:center}
-.fr img{width:50px;height:50px;border-radius:50%;object-fit:cover}
-.fr div{flex:1}
-.add{background:#1877f2;color:white;border:none;padding:8px;border-radius:6px;width:100%;margin-top:5px}
-.rem{background:#e4e6eb;border:none;padding:8px;border-radius:6px;width:100%;margin-top:5px}
+body{margin:0;background:#f0f2f5;font-family:Arial;font-size:14px}
+body.dark{background:#0f0f14;color:white}
+body.dark .card,body.dark .nav{background:#1c1c26;color:white}
+.top{background:#1877f2;color:white;padding:10px;display:flex;gap:10px;align-items:center}.top b{font-size:24px;flex:1}
+.card{background:white;margin:8px;padding:12px;border-radius:8px}.postimg{width:100%;border-radius:8px;margin-top:8px}
+.act{display:flex;border-top:1px solid #ddd;margin-top:8px;padding-top:8px}.act button{flex:1;background:none;border:none}
+input{width:100%;padding:11px;border-radius:20px;border:1px solid #ddd;background:#f0f2f5;box-sizing:border-box}
+.btn{background:#1877f2;color:white;border:none;padding:12px;border-radius:6px;width:100%;font-weight:bold}
 .page{display:none}.page.active{display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd}
-.nav button{flex:1;background:none;border:none;padding:8px 0;font-size:11px;color:#65676b}
-.nav button.on{color:#1877f2}
-.login{padding:20px;text-align:center;background:white;min-height:100vh}
-.login h1{color:#1877f2;font-size:40px;margin:20px 0 5px}
+.nav button{flex:1;background:none;border:none;padding:10px 0;font-size:11px;color:#65676b}.nav button.on{color:#1877f2}
+.plus{background:#facc15!important;color:black!important;width:56px;height:56px;border-radius:50%;font-size:28px;margin-top:-28px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modal-box{background:white;width:100%;border-radius:16px 16px 0 0;padding:16px;color:black}
 </style>
 </head>
 <body>
-
-<!-- LOGIN PAREHA SA FB LITE -->
-<div id="p-login" class="page active">
-<div class="login">
-<h1>chitchat</h1>
-<p style="color:#65676b">Connect with friends and the world<br>around you on CHITCHAT.</p>
-<input id="loginName" placeholder="Mobile number or email" style="margin-bottom:10px">
-<input id="loginPass" type="password" placeholder="Password" style="margin-bottom:10px">
-<button class="btn" onclick="doLogin()">Log In</button>
-<p style="color:#1877f2">Forgotten password?</p>
-<hr>
-<button class="btn" style="background:#42b72a;width:60%" onclick="doLogin()">Create New Account</button>
-<p style="font-size:12px;color:#65676b;margin-top:20px">👥 1,234 people already joined</p>
-</div>
-</div>
-
-<!-- MAIN - FB LITE GYUD -->
-<div id="mainApp" style="display:none">
-<div class="top"><b>chitchat</b><span>🔍</span><span>💬</span></div>
-<div class="tabs">
-<button class="on" onclick="show('p-home',this)">🏠</button>
-<button onclick="show('p-friends',this)">👥</button>
-<button onclick="show('p-watch',this)">🎬</button>
-<button onclick="show('p-profile',this)">👤</button>
-<button onclick="show('p-menu',this)">☰</button>
-</div>
-
-<!-- HOME -->
-<div id="p-home" class="page active">
-<div class="card"><div class="row"><img src="https://i.pravatar.cc/100?img=12"><input id="text" placeholder="What's on your mind?"></div><hr><div style="display:flex;gap:10px"><button style="flex:1;background:none;border:none">📷 Photo</button><button style="flex:1;background:none;border:none">🎥 Live</button><button style="flex:1;background:none;border:none" onclick="postChika()">📝 Post</button></div></div>
-<div id="feed"></div>
-<div class="card"><div class="row"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Sofy</b><br><span class="small">2 hrs • 🌍</span></div><span style="margin-left:auto">⋯</span></div><p>Weekend vibes dance video ✨</p><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><p class="small">👍💜 12.4K &nbsp; 484 comments</p><div class="act"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>
-<div class="card"><div class="row"><img src="https://i.pravatar.cc/100?img=13"><div><b>Mark Dela Cruz</b><br><span class="small">4 hrs • 🌍</span></div></div><p>Coffee run ☕</p><img class="postimg" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><div class="act"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>
-</div>
-
-<!-- FRIENDS PAREHA SA FB LITE -->
-<div id="p-friends" class="page">
-<div class="card"><b>Friend Requests</b><p class="small">See All</p></div>
-<div class="fr"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Sofy</b><br><span class="small">45.2K followers • 2 mutual friends</span><br><button class="add" onclick="addFriend(this)">Confirm</button><button class="rem">Delete</button></div></div>
-<div class="fr"><img src="https://i.pravatar.cc/100?img=47"><div><b>Ana Santos</b><br><span class="small">2 mutual friends</span><br><button class="add" onclick="addFriend(this)">Confirm</button><button class="rem">Delete</button></div></div>
-<div class="fr"><img src="https://i.pravatar.cc/100?img=13"><div><b>Mark Dela Cruz</b><br><span class="small">5 mutual friends</span><br><button class="add" onclick="addFriend(this)">Confirm</button><button class="rem">Delete</button></div></div>
-</div>
-
-<!-- WATCH / REELS -->
-<div id="p-watch" class="page">
-<div class="card"><b>Watch</b><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><b>Sofy</b><p>Weekend vibes dance 🎵 • 12.4K views</p><div class="act"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>
-</div>
-
-<!-- PROFILE -->
-<div id="p-profile" class="page">
-<div class="card" style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2 style="margin:5px">Sofy</h2><p class="small">45.2K followers • 890 friends</p><button class="add" onclick="addFriend(this)">+ Add Friend</button><button class="rem" onclick="show('p-chat')">💬 Message</button></div>
-<div class="card"><b>Posts</b><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"></div>
-</div>
-
-<!-- CHAT -->
-<div id="p-chat" class="page">
-<div class="card"><b>Sofy • Active now</b><p style="background:#e4e6eb;padding:10px;border-radius:15px;width:80%">Heyy! Did you see my new reel?</p><p style="background:#0084ff;color:white;padding:10px;border-radius:15px;width:80%;margin-left:auto">Yes! Fire 🔥</p><input id="chatInput" placeholder="Aa"><button class="btn" style="margin-top:8px" onclick="sendChat()">Send</button></div>
-</div>
-
-<!-- MENU PAREHA SA FB LITE -->
-<div id="p-menu" class="page">
-<div class="card"><b id="welcome">Hi!</b><p class="small">See your profile</p><hr><p>👥 Friends<br><br>🎬 Watch<br><br>🛒 Marketplace<br><br>💬 Messenger<br><br>⚙️ Settings & Privacy<br><br>❓ Help & Support<br><br>🚪 Log Out</p><button class="btn" style="background:#e4e6eb;color:black" onclick="doLogout()">Log Out</button></div>
-</div>
-
-<div class="nav">
-<button class="on" onclick="show('p-home',this)">🏠<br>Home</button>
-<button onclick="show('p-friends',this)">👥<br>Friends</button>
-<button onclick="show('p-watch',this)">🎬<br>Watch</button>
-<button onclick="show('p-chat',this)">💬<br>Chat</button>
-<button onclick="show('p-menu',this)">☰<br>Menu</button>
-</div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyDosbC-OEPuhWNnBTp17Pd-lLtJQZI2rYM",authDomain:"chitchat-7ee66.firebaseapp.com",projectId:"chitchat-7ee66",storageBucket:"chitchat-7ee66.firebasestorage.app",messagingSenderId:"200656489470",appId:"1:200656489470:web:d12c5937fb52c2dc544eaf"};
-firebase.initializeApp(firebaseConfig); const db=firebase.firestore();
-function show(id,el){document.querySelectorAll('#mainApp .page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));}}
-function doLogin(){let n=document.getElementById('loginName').value||'User';document.getElementById('welcome').textContent='Hi, '+n+'!';document.getElementById('p-login').style.display='none';document.getElementById('mainApp').style.display='block';db.collection('users').add({name:n,joined:new Date().toISOString()});alert('Welcome sa CHITCHAT, '+n+'!');}
-function doLogout(){document.getElementById('mainApp').style.display='none';document.getElementById('p-login').style.display='block';}
-function addFriend(btn){btn.textContent='✓ Friends';btn.style.background='#42b72a';alert('Friend Request Accepted!');}
-function sendChat(){let v=document.getElementById('chatInput').value;if(!v)return;alert('Sent: '+v);document.getElementById('chatInput').value='';}
-function postChika(){let t=document.getElementById('text').value;if(!t)return alert('Butangi sa og chika!');let n=document.getElementById('loginName').value||'Anonymous';db.collection('posts').add({username:n,text:t,message:t,content:t,timestamp:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{document.getElementById('text').value='';alert('Na-post na!')); }
-db.collection('posts').onSnapshot(s=>{let feed=document.getElementById('feed');if(!feed)return;feed.innerHTML='';let posts=[];s.forEach(d=>posts.push(d.data()));posts.reverse();posts.forEach(p=>{feed.innerHTML+=`<div class="card"><b>${p.username||'Anonymous'}</b><p>${p.text||p.message||p.content||''}</p><div class="act"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>`})});
-</script>
+<div class="top"><b>chitchat</b><span>🔍</span><span>🔔</span></div>
+<div id="p-home" class="page active"><div class="card"><input id="postText" placeholder="Unsa imong chika?"><button class="btn" style="margin-top:8px" onclick="addPost()">Post</button></div><div id="feed"></div><div class="card"><b>Sofy</b><p>Weekend vibes dance ✨</p><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><div class="act"><button>👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div></div>
+<div id="p-reels" class="page"><div class="card"><img class="postimg" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600"><b>@Sofy ✅</b><p>Weekend vibes • 🎵 Original Audio • 0:15</p></div></div>
+<div id="p-friends" class="page"><div class="card"><b>Friend Requests</b></div><div class="card"><b>Sofy</b><br><small>2 mutual friends</small><br><button class="btn" style="margin-top:8px" onclick="addFriend(this)">Confirm</button></div><div class="card"><b>Ana Santos</b><br><button class="btn" style="margin-top:8px" onclick="addFriend(this)">Confirm</button></div></div>
+<div id="p-profile" class="page"><div class="card" style="text-align:center"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" style="width:100px;height:100px;border-radius:50%;object-fit:cover"><h2>Sofy ✅</h2><p>45.2K followers • 890 friends</p><button class="btn" onclick="addFriend(this)">+ Add Friend</button></div></div>
+<div id="p-settings" class="page"><div class="card"><b>Settings</b><p>🌙 Dark Mode: <button onclick="toggleDark()">ON / OFF</button></p><p>🌐 Language: <button onclick="setBisaya()">Bisaya</button> <button onclick="setEnglish()">English</button></p><p id="langText">Pinili: Bisaya</p><p>🔒 Privacy: <select><option>Public</option><option>Private</option></select></p></div></div>
+<div class="nav"><button class="on" onclick="showPage('p-home',this)">🏠<br>Home</button><button onclick="showPage('p-reels',this)">🎬<br>Reels</button><button class="plus" onclick="openModal()">+</button><button onclick="showPage('p-friends',this)">👥<br>Friends</button><button onclick="showPage('p-settings',this)">⚙️<br>Settings</button></div>
+<div id="modal" class="modal"><div class="modal-box"><h3>📤 Upload Reel - Max 15s</h3><input type="file" accept="video/*,image/*"><br><br><label><input type="checkbox" id="consent"> ✅ Ako kini nga nawong, naa koy consent</label><br><br><label><input type="checkbox" id="original" checked> 🎵 Original Audio Only - safe copyright</label><br><br><button class="btn" onclick="uploadReel()">Upload Reel</button><button class="btn" style="background:#e4e6eb;color:black;margin-top:8px" onclick="closeModal()">Cancel</button></div></div>
+<script src="app.js"></script>
 </body>
 </html>
