@@ -4,32 +4,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHITCHAT</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;margin:0}
-header{background:#7c3aed;padding:15px;text-align:center;font-size:28px;font-weight:900}
-header span{color:#facc15}
-.box{background:#1a1a1a;margin:12px;padding:12px;border-radius:14px;border:1px solid #7c3aed}
-textarea{width:100%;background:#000;color:#fff;border:1px solid #7c3aed;border-radius:10px;padding:10px;box-sizing:border-box}
-button{background:#facc15;color:#000;border:0;padding:10px 18px;border-radius:20px;font-weight:900;margin-top:8px}
-.post{background:#1a1a1a;margin:12px;padding:12px;border-radius:14px}
+body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;margin:0;padding:20px}
+h1{color:#a855f7;font-size:40px;margin:10px}
+input{width:90%;max-width:400px;padding:12px;border-radius:20px;border:none;margin:5px;font-size:16px}
+button{background:#a855f7;color:white;border:none;padding:12px 30px;border-radius:20px;font-size:16px;margin:10px}
+.post{background:#1e1e2e;padding:15px;border-radius:15px;margin:10px auto;max-width:400px;text-align:left}
+.post b{color:#c084fc}
+.post small{color:#888}
 </style>
 </head>
 <body>
-<header>CHIT<span>CHAT</span> 💜💛</header>
-<div class="box">
-<textarea id="txt" placeholder="Unsa imong chika, Sofy? 💜"></textarea><br>
-<button onclick="post()">POST CHIKA</button>
-</div>
-<div id="feed"></div>
+<h1>💜 CHITCHAT 💜</h1>
+<p>Para kang Sofy 💜</p>
+
+<input id="username" placeholder="Imong pangalan... ex: Danieltagalog">
+<br>
+<input id="text" placeholder="Unsa imong chika?">
+<br>
+<button onclick="postChika()">Post Chika 💜</button>
+
+<div id="feed"><p>Loading chika...</p></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function post(){
-let v=document.getElementById('txt').value;
-if(!v) return;
-let d=document.createElement('div');
-d.className='post';
-d.innerHTML='<b>Sofy 💜</b><br>'+v+'<br><small>Just now</small>';
-document.getElementById('feed').prepend(d);
-document.getElementById('txt').value='';
+const firebaseConfig = {
+  apiKey: "AIzaSyDosbC-OEPuhWNnBTp17Pd-lLtJQZI2rYM",
+  authDomain: "chitchat-7ee66.firebaseapp.com",
+  projectId: "chitchat-7ee66",
+  storageBucket: "chitchat-7ee66.firebasestorage.app",
+  messagingSenderId: "200656489470",
+  appId: "1:200656489470:web:d12c5937fb52c2dc544eaf",
+  measurementId: "G-R2V8P4XBD2"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function postChika(){
+  const username = document.getElementById('username').value || 'Anonymous';
+  const text = document.getElementById('text').value;
+  if(!text) return alert('Butangi sa og chika bro!');
+  db.collection('posts').add({
+    username: username,
+    text: text,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(()=>{
+    document.getElementById('text').value = '';
+    alert('Na-post na! 💜');
+  });
 }
+
+db.collection('posts').onSnapshot((snapshot)=>{
+  const feed = document.getElementById('feed');
+  feed.innerHTML = '';
+  if(snapshot.empty){
+    feed.innerHTML = '<p>Wala pay chika. Ikaw una pag-post!</p>';
+    return;
+  }
+  let posts = [];
+  snapshot.forEach(doc => posts.push(doc.data()));
+  posts.reverse();
+  posts.forEach(p=>{
+    feed.innerHTML += `<div class="post"><b>${p.username || 'Anonymous'}</b><br>${p.text || ''}<br><small>Just now</small></div>`;
+  });
+});
 </script>
 </body>
-</html>
+  </html>
