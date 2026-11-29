@@ -47,6 +47,8 @@ function postChika(){
   db.collection('posts').add({
     username: username,
     text: text,
+    message: text,
+    content: text,
     timestamp: firebase.firestore.FieldValue.serverTimestamp()
   }).then(()=>{
     document.getElementById('text').value = '';
@@ -65,9 +67,9 @@ db.collection('posts').onSnapshot((snapshot)=>{
   snapshot.forEach(doc => posts.push(doc.data()));
   posts.reverse();
   posts.forEach(p=>{
-    feed.innerHTML += `<div class="post"><b>${p.username || 'Anonymous'}</b><br>${p.text || ''}<br><small>Just now</small></div>`;
+    feed.innerHTML += `<div class="post"><b>${p.username || 'Anonymous'}</b><br>${p.text || p.message || p.content || ''}<br><small>Just now</small></div>`;
   });
 });
 </script>
 </body>
-  </html>
+</html>
